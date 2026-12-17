@@ -1,5 +1,5 @@
 ---
-- name: Verify dotfiles
+- name: Verify shell setup
   hosts: all
 
   tasks:
@@ -8,19 +8,6 @@
         path: "~/.oh-my-zsh"
       register: omz_dir
       failed_when: not omz_dir.stat.exists
-
-    - name: Check dotfiles are deployed
-      ansible.builtin.stat:
-        path: "~/.{{ item }}"
-      loop:
-        - zshrc
-        - aliases
-        - vimrc
-        - p10k.zsh
-        - fzf.zsh
-        - tmux.conf.local
-      register: dotfile_stat
-      failed_when: not dotfile_stat.stat.exists
 
     - name: Check .tmux.conf symlink exists
       ansible.builtin.stat:

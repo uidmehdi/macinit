@@ -1,9 +1,3 @@
-# Local override files — machine-specific, never committed
-*.local
-.aliases.local
-.zshenv.local
-.zshrc.local
-
 # Ansible retry files
 *.retry
 

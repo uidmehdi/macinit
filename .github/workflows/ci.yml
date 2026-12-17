@@ -55,8 +55,8 @@ jobs:
         env:
           ANSIBLE_BECOME_ASK_PASS: "false"
 
-  test-dotfiles:
-    name: Test — dotfiles
+  test-shell:
+    name: Test — shell setup
     runs-on: macos-latest
     needs: lint
     steps:
@@ -73,15 +73,15 @@ jobs:
           pip install ansible molecule
           ansible-galaxy collection install -r requirements.yml
 
-      - name: Run Molecule dotfiles scenario
-        run: molecule test -s dotfiles
+      - name: Run Molecule shell scenario
+        run: molecule test -s shell
         env:
           ANSIBLE_BECOME_ASK_PASS: "false"
 
   test-full:
     name: Test — full role
     runs-on: macos-latest
-    needs: [test-packages, test-dotfiles]
+    needs: [test-packages, test-shell]
     steps:
       - name: Checkout
         uses: actions/checkout@v7

@@ -21,4 +21,3 @@ ignore: |
   .git/
   .github/
   molecule/
-  roles/macinit/files/

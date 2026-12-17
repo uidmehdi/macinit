@@ -10,7 +10,8 @@ An Ansible role to fully bootstrap macOS (Apple Silicon) for a DevOps/SRE workst
 - oh-my-zsh installation
 - Vim plugins and color schemes
 - tmux and zsh plugins
-- Dotfiles deployment
+
+Personal config files (`~/.zshrc`, `~/.vimrc`, `~/.tmux.conf.local`, …) are not managed by this role.
 
 ## Requirements
 
@@ -42,7 +43,7 @@ Only one manual step is needed before running the playbook:
 
 > **Before running:** The file [group_vars/all/vars.yml](group_vars/all/vars.yml) includes a comprehensive, opinionated selection of Homebrew formulae and casks designed for a personal DevOps/SRE workstation. Make sure to review and adjust the lists to match your needs before executing the playbook — it will strictly enforce this configuration and remove anything not explicitly defined.
 
-Run the playbook (installs all packages, skips dotfiles):
+Run the playbook (installs all packages, skips the shell setup):
 
 ```bash
 ansible-playbook playbook.yml -K
@@ -50,7 +51,7 @@ ansible-playbook playbook.yml -K
 
 > `-K` prompts for your sudo password. On first run it is required to install Homebrew and to write the passwordless sudoers entry (when `do_customize=true`). After that first full run, sudo is passwordless and `-K` is no longer needed.
 
-Run with dotfile deployment (existing files are backed up in-place):
+Run with the shell setup (Oh My Zsh, zsh plugins, Vim plugins and colors, gpakosz/.tmux):
 
 ```bash
 ansible-playbook playbook.yml -K -e "macinit_do_customize=true"
@@ -94,11 +95,9 @@ Edit [group_vars/all/vars.yml](group_vars/all/vars.yml) to manage package lists:
         │   ├── Darwin.yml      # Orchestrator
         │   ├── homebrew.yml    # Homebrew install
         │   ├── packages.yml    # Formulae, casks, uv tools
-        │   ├── dotfiles.yml    # oh-my-zsh, plugins, dotfiles
+        │   ├── shell.yml       # sudo, oh-my-zsh, zsh/Vim plugins, .tmux
         │   ├── zsh.yml         # zsh completion permission fixes
         │   └── cleanup.yml     # brew cleanup & doctor
-        └── files/
-            └── dotfiles/       # Dotfiles copied to ~/
 ```
 
 ## Testing
@@ -112,9 +111,9 @@ make install-deps
 | Command | What it does |
 |---|---|
 | `make lint` | yamllint + ansible-lint |
-| `make test` | Full Molecule run (packages + dotfiles) |
+| `make test` | Full Molecule run (packages only; shell setup off) |
 | `make test-packages` | Packages-only scenario |
-| `make test-dotfiles` | Dotfiles-only scenario |
+| `make test-shell` | Shell setup scenario |
 | `make test-full` | lint + full Molecule run |
 
 CI runs automatically on push/PR via GitHub Actions (lint on Ubuntu, Molecule scenarios on `macos-latest`).

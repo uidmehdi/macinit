@@ -4,7 +4,7 @@
     path: "{{ item }}"
   loop: "{{ macinit_zsh_compinit_permission_dirs }}"
   register: macinit_zsh_completion_dirs
-  tags: [zsh, dotfiles]
+  tags: [zsh, shell]
 
 - name: Remove group/world write permissions from zsh completion directories
   ansible.builtin.file:
@@ -13,14 +13,14 @@
     recurse: true
   loop: "{{ macinit_zsh_completion_dirs.results }}"
   when: item.stat.exists
-  tags: [zsh, dotfiles]
+  tags: [zsh, shell]
 
 - name: Audit zsh compinit insecure paths
   ansible.builtin.command: /bin/zsh -fc 'autoload -Uz compaudit; compaudit'
   register: macinit_zsh_compaudit
   changed_when: false
   failed_when: false
-  tags: [zsh, dotfiles]
+  tags: [zsh, shell]
 
 - name: Remove group/world write permissions from compaudit paths
   ansible.builtin.file:
@@ -29,7 +29,7 @@
     recurse: true
   loop: "{{ macinit_zsh_compaudit.stdout_lines }}"
   when: item | length > 0
-  tags: [zsh, dotfiles]
+  tags: [zsh, shell]
 
 - name: Find stale zsh completion caches
   ansible.builtin.find:
@@ -38,11 +38,11 @@
     hidden: true
     file_type: file
   register: macinit_zsh_compdump_files
-  tags: [zsh, dotfiles]
+  tags: [zsh, shell]
 
 - name: Remove stale zsh completion caches
   ansible.builtin.file:
     path: "{{ item.path }}"
     state: absent
   loop: "{{ macinit_zsh_compdump_files.files }}"
-  tags: [zsh, dotfiles]
+  tags: [zsh, shell]
