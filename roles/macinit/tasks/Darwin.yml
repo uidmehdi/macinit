@@ -7,15 +7,15 @@
   ansible.builtin.include_tasks: packages.yml
   tags: [packages]
 
-- name: Copy dotfiles and clone Git repos
-  ansible.builtin.include_tasks: dotfiles.yml
+- name: Install Oh My Zsh, plugins, Vim packs and .tmux
+  ansible.builtin.include_tasks: shell.yml
   when: macinit_do_customize | bool
-  tags: [dotfiles]
+  tags: [shell]
 
 - name: Fix zsh completion permissions
   ansible.builtin.include_tasks: zsh.yml
   when: macinit_zsh_fix_compinit_permissions | bool
-  tags: [zsh, dotfiles]
+  tags: [zsh, shell]
 
 - name: Run cleanup
   ansible.builtin.include_tasks: cleanup.yml

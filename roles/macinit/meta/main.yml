@@ -1,7 +1,7 @@
 ---
 galaxy_info:
   author: Mehdi Hassanpour
-  description: Bootstrap macOS (Apple Silicon) with Homebrew packages, casks, and dotfiles
+  description: Bootstrap macOS (Apple Silicon) with Homebrew packages, casks, Oh My Zsh, Vim and tmux frameworks
   license: MIT
 
   min_ansible_version: "2.14"
@@ -14,7 +14,7 @@ galaxy_info:
   galaxy_tags:
     - macos
     - homebrew
-    - dotfiles
+    - zsh
     - devops
 
 dependencies: []

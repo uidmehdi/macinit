@@ -1,4 +1,4 @@
-.PHONY: lint test test-dotfiles test-packages test-full install-deps help
+.PHONY: lint test test-shell test-packages test-full install-deps help
 
 ANSIBLE_LINT := ansible-lint
 YAMLLINT     := yamllint
@@ -21,8 +21,8 @@ lint: ## Run yamllint and ansible-lint
 test: ## Run Molecule default scenario (lint + full role)
 	$(MOLECULE) test
 
-test-dotfiles: ## Run Molecule dotfiles-only scenario
-	$(MOLECULE) test -s dotfiles
+test-shell: ## Run Molecule shell-setup-only scenario
+	$(MOLECULE) test -s shell
 
 test-packages: ## Run Molecule packages-only scenario
 	$(MOLECULE) test -s packages

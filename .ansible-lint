@@ -8,4 +8,3 @@ skip_list:
 
 exclude_paths:
   - .git/
-  - roles/macinit/files/
