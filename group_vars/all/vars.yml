@@ -13,10 +13,11 @@ macinit_homebrew:
   - ansible
   - ansible-lint
   - azcopy
-  - azure-cli
   - base64
   - bash
   - bat
+  - bats-core
+  - betterleaks
   - bitwarden-cli
   - crane
   - curl
@@ -35,11 +36,12 @@ macinit_homebrew:
   - gitleaks
   - gnupg
   - go
+  - gradle
+  - hadolint
   - helm
   - htop
   - httpie
   - istioctl
-  - jenv
   - jq
   - just
   - kind
@@ -52,6 +54,7 @@ macinit_homebrew:
   - lazygit
   - libpq
   - mise
+  - oras
   - powerlevel10k
   - pre-commit
   - rclone
@@ -83,7 +86,7 @@ macinit_homebrew:
 macinit_homebrew_cask:
   - alt-tab
   - anki
-  - antigravity
+  - azure-cli
   - balenaetcher
   - betterdisplay
   - bitwarden
@@ -92,6 +95,7 @@ macinit_homebrew_cask:
   - claude-code
   - codex
   - copilot-cli
+  - cyberduck
   - dbeaver-community
   - docker-desktop
   - drawio
